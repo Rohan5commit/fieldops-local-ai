@@ -1,0 +1,8 @@
+---
+title: Shift handover - recurring PX-200 startup alarms
+source_type: note
+equipment: PX-200
+event_date: 2026-04-03
+tags: handover, packaging, startup
+---
+Night shift observed two nuisance ALM-14 trips immediately after a reel change. Both clears happened after wiping sensor B17 and realigning the film edge guide. Maintenance requested that operators verify tension marks before each startup.

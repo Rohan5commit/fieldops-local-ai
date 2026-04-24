@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+var/app-data/catalog.json
+var/app-data/uploads/*
+var/app-data/rendered-pages/*
+var/app-data/generated-images/*
+var/vectorai-data/*
+!var/app-data/uploads/.gitkeep
+!var/app-data/rendered-pages/.gitkeep
+!var/app-data/generated-images/.gitkeep
+!var/vectorai-data/.gitkeep

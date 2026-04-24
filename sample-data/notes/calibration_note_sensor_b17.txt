@@ -1,0 +1,8 @@
+---
+title: Calibration note - sensor B17 on PX-200
+source_type: note
+equipment: PX-200
+event_date: 2026-01-18
+tags: calibration, sensor, packaging
+---
+Sensor B17 was rotated slightly clockwise after bracket replacement. Correct alignment is flush with the carton path and reflector distance of 35 mm. A dirty lens causes intermittent blocked-state readings during startup.

@@ -1,0 +1,21 @@
+{
+  "status": {
+    "vectorai_status": "Ready",
+    "vectorai_version": "VDSS 1.0.0 / VDE 1.0.0",
+    "vectorai_ready": true,
+    "vectorai_message": "Actian VectorAI DB is healthy and serving indexed chunks.",
+    "documents": 15,
+    "chunks": 24,
+    "embedding_backend": "sentence-transformers",
+    "llm_enabled": false
+  },
+  "page_checks": {
+    "/": 13873,
+    "/search": 3058,
+    "/triage": 2742
+  },
+  "search_top_title": "Packaging line trips with ALM-14 after reel change",
+  "ask_answer": "Alarm ALM-14: Sensor B17 blocked. Stop the line and inspect the sensor lens before restart. Verify the sensor bracket is square to the carton path and has not rotated during reel changes.",
+  "triage_summary": "Closest evidence points to Packaging line trips with ALM-14 after reel change. Top retrieved chunks emphasize film dust accumulated on sensor b17 during reel handling., film roll was loaded off-center, causing drift into the sensor path..",
+  "timestamp": "2026-04-24T05:11:47Z"
+}

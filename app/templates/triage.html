@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid triage-layout">
+  <div class="card">
+    <h2>Incident triage</h2>
+    <p class="muted">Describe the fault. The app retrieves similar incidents and grounded manual chunks from Actian VectorAI DB, then produces a probable-cause brief and an action checklist.</p>
+    <textarea id="triage-issue" class="text-area" rows="6" placeholder="Example: Packaging line keeps tripping after film reel change. Alarm says sensor B17 blocked and motor current spikes after reset."></textarea>
+    <div class="grid filters-grid">
+      <input id="triage-equipment" class="text-input" placeholder="equipment (optional)" />
+      <input id="triage-severity" class="text-input" placeholder="severity (optional)" />
+    </div>
+    <button id="triage-button" class="button primary">Generate triage guidance</button>
+  </div>
+  <div class="stack column-gap-lg">
+    <div id="triage-results" class="card result-stack"></div>
+    <div class="card">
+      <h2>Demo prompts</h2>
+      <ul class="bullet-list compact">
+        <li>Compressor pressure is dropping after the dryer drain cycle.</li>
+        <li>Hydraulic power unit overheats midway through the shift.</li>
+        <li>Packaging line trips with ALM-14 after a film roll change.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+---
+title: Shift handover - COMP-7 intake filter watch
+source_type: note
+equipment: COMP-7
+event_date: 2026-04-10
+tags: handover, compressor, filter
+---
+Operators noted slower recovery after heavy demand spikes. Intake filter indicator was approaching the red zone. Maintenance asked the next shift to inspect filter loading before blaming the dryer drain assembly.

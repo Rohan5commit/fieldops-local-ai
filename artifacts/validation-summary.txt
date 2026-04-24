@@ -1,0 +1,7 @@
+Validation completed on VM:
+- scripts/bootstrap_vectorai.sh -> VectorAI DB healthy
+- scripts/smoke_test.py -> seeded dataset, search, grounded answer, triage flow working
+- HTML pages -> 200 OK for /, /search, /triage
+- /api/status -> Ready with 24 chunks
+- /api/search top result -> Packaging line trips with ALM-14 after reel change
+- /api/ask and /api/triage returned successful grounded JSON

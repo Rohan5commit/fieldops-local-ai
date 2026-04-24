@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid search-layout">
+  <div class="card">
+    <h2>Semantic search</h2>
+    <div class="stack">
+      <input id="search-query" class="text-input" placeholder="e.g. conveyor motor overload after sensor B17 alarm" />
+      <div class="grid filters-grid">
+        <input id="filter-source-type" class="text-input" placeholder="source type: incident, pdf, image" />
+        <input id="filter-equipment" class="text-input" placeholder="equipment: PX-200, COMP-7" />
+        <input id="filter-date-from" class="text-input" placeholder="date from: 2026-03-01" />
+        <input id="filter-date-to" class="text-input" placeholder="date to: 2026-04-30" />
+        <input id="filter-tag" class="text-input" placeholder="tag: safety, conveyor" />
+      </div>
+      <button id="search-button" class="button primary">Run hybrid search</button>
+    </div>
+    <div id="search-results" class="result-stack"></div>
+  </div>
+
+  <div class="stack column-gap-lg">
+    <div class="card">
+      <h2>Grounded Q&A</h2>
+      <textarea id="ask-question" class="text-area" rows="5" placeholder="Ask a grounded question. Example: What is the recommended first response to ALM-14 on the PX-200 line?"></textarea>
+      <button id="ask-button" class="button primary">Answer from retrieved evidence</button>
+      <div id="ask-results" class="result-stack"></div>
+    </div>
+
+    <div class="card source-viewer-card">
+      <h2>Source viewer</h2>
+      <div id="source-viewer" class="source-viewer empty-state">Click any search result or citation to open its source preview.</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

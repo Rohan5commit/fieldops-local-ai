@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid two-col">
+  <div class="card">
+    <h2>Upload new source material</h2>
+    <p class="muted">Drag PDFs, Markdown, text files, or equipment images. Each file is extracted, chunked, embedded, and stored in Actian VectorAI DB.</p>
+    <label class="dropzone" for="upload-input">
+      <input id="upload-input" type="file" multiple accept=".pdf,.txt,.md,.markdown,.png,.jpg,.jpeg,.webp" />
+      <span>Drop files here or click to browse</span>
+      <small>Supports PDFs, SOPs, incident notes, and alarm-panel photos.</small>
+    </label>
+    <div class="button-row">
+      <button id="upload-button" class="button primary">Index selected files</button>
+      <button id="seed-demo-button" class="button secondary">Seed demo dataset</button>
+    </div>
+    <div id="upload-feedback" class="feedback"></div>
+  </div>
+  <div class="card">
+    <h2>Why VectorAI DB is core</h2>
+    <ul class="bullet-list compact">
+      <li>Every extracted chunk is stored as a vector plus operational metadata in VectorAI DB.</li>
+      <li>All search, Q&A, triage, and similar-case flows start from VectorAI retrieval.</li>
+      <li>Grounded answers always cite exact chunks returned from VectorAI DB.</li>
+      <li>Filters use VectorAI payload metadata: source type, equipment, date, and tags.</li>
+    </ul>
+    <div class="code-block">collection={{ status.vectorai_version }} · fieldops_ops_knowledge<br/>payload fields: doc_id, title, text, source_type, event_date, equipment, page_label, tags</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="section-head">
+    <div>
+      <h2>Indexed documents</h2>
+      <p class="muted">Seeded manufacturing and field-ops data is included so the app demos immediately.</p>
+    </div>
+  </div>
+  <div id="document-list" class="document-list">
+    {% for document in documents %}
+    <article class="document-card" data-doc-id="{{ document.doc_id }}">
+      <div>
+        <p class="chip">{{ document.source_type }}</p>
+        <h3>{{ document.title }}</h3>
+        <p class="muted small">{{ document.source_path }}</p>
+      </div>
+      <p>{{ document.summary }}</p>
+      <div class="meta-row">
+        <span>{{ document.event_date or 'No date' }}</span>
+        <span>{{ document.equipment or 'General ops' }}</span>
+        <span>{{ document.tags | join(', ') }}</span>
+      </div>
+    </article>
+    {% else %}
+    <div class="empty-state">No documents indexed yet. Seed the demo dataset or upload your own files.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

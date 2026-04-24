@@ -1,0 +1,25 @@
+services:
+  vectoraidb:
+    image: williamimoh/actian-vectorai-db:1.0b
+    container_name: vectoraidb
+    platform: linux/amd64
+    ports:
+      - "50051:50051"
+    volumes:
+      - ./var/vectorai-data:/data
+    restart: unless-stopped
+
+  web:
+    build: .
+    depends_on:
+      - vectoraidb
+    environment:
+      FIELDOPS_VECTORAI_GRPC_ADDR: vectoraidb:50051
+      FIELDOPS_APP_HOST: 0.0.0.0
+      FIELDOPS_APP_PORT: 8000
+      NVIDIA_API_KEY: ${NVIDIA_API_KEY:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./sample-data:/app/sample-data
+      - ./var/app-data:/app/var/app-data
